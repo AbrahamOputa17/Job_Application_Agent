@@ -30,13 +30,17 @@ class CareerClassifier:
 
         scores = {}
 
+        resume_skills = getattr(resume, "skills", []) or []
+
+        user_skills_lower = {s.lower() for s in resume_skills if isinstance(s, str)}
+
         for career, keywords in self.CAREERS.items():
 
             score = 0
 
             for keyword in keywords:
 
-                if keyword.lower() in map(str.lower, resume.skills):
+                if keyword.lower() in user_skills_lower:
 
                     score += 1
 

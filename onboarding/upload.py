@@ -1,6 +1,7 @@
 from pathlib import Path
 from uuid import uuid4
 import shutil
+from typing import Union
 
 
 class UploadManager:
@@ -17,7 +18,7 @@ class UploadManager:
 
     MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 MB
 
-    def __init__(self, upload_directory: str):
+    def __init__(self, upload_directory: Union[str, Path]):
 
         self.upload_directory = Path(upload_directory)
 
@@ -29,7 +30,7 @@ class UploadManager:
     def validate(self, file_path: Path):
 
         if not file_path.exists():
-            raise FileNotFoundError(file_path)
+            raise FileNotFoundError(f"File not found: {file_path}")
 
         if file_path.suffix.lower() not in self.ALLOWED_EXTENSIONS:
             raise ValueError(
@@ -41,7 +42,7 @@ class UploadManager:
         if size > self.MAX_FILE_SIZE:
             raise ValueError("File exceeds maximum size.")
 
-    def save(self, file_path: str):
+    def save(self, file_path: Union[str, Path]):
 
         source = Path(file_path)
 
@@ -53,4 +54,4 @@ class UploadManager:
 
         shutil.copy2(source, destination)
 
-        return destination
+        return destination

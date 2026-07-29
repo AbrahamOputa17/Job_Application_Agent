@@ -1,9 +1,12 @@
 from dataclasses import dataclass, field
 from typing import List, Dict, Optional
+from onboarding.profile_builder import UserProfile
 
 
 @dataclass
 class AgentState:
+
+    user_profile: Optional[UserProfile] = None
 
     goal: Dict = field(default_factory=dict)
 
@@ -39,4 +42,22 @@ class AgentState:
 
     saved: bool = False
 
-    notified: bool = False
+    notified: bool = False
+
+    @classmethod
+    def from_profile(cls, profile: UserProfile, max_applications: int = 20) -> "AgentState":
+        """
+        Creates an AgentState initialized with candidate data from onboarding UserProfile.
+        """
+        return cls(
+            user_profile=profile,
+            resume_path=getattr(profile, "resume_path", ""),
+            cover_letter_path=getattr(profile, "cover_letter_path", ""),
+            goal={
+                "target_roles": getattr(profile, "target_roles", []),
+                "skills": getattr(profile, "skills", []),
+                "preferences": getattr(profile, "preferences", {})
+            },
+            max_applications=max_applications
+        )
+

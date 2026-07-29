@@ -1,4 +1,21 @@
+from dataclasses import dataclass, field
+from typing import List, Dict, Any
 import uuid
+
+
+@dataclass
+class UserProfile:
+    id: str
+    name: str
+    target_roles: List[str]
+    resume_path: str
+    cover_letter_path: str = ""
+    skills: List[str] = field(default_factory=list)
+    projects: List[Any] = field(default_factory=list)
+    experience: List[Any] = field(default_factory=list)
+    education: List[Any] = field(default_factory=list)
+    certifications: List[Any] = field(default_factory=list)
+    preferences: Dict[str, Any] = field(default_factory=dict)
 
 
 class ProfileBuilder:
@@ -21,7 +38,7 @@ class ProfileBuilder:
 
             id=str(uuid.uuid4()),
 
-            name=resume.name,
+            name=getattr(resume, "name", ""),
 
             target_roles=careers,
 
@@ -29,15 +46,16 @@ class ProfileBuilder:
 
             cover_letter_path="",
 
-            skills=resume.skills,
+            skills=getattr(resume, "skills", []),
 
-            projects=resume.projects,
+            projects=getattr(resume, "projects", []),
 
-            experience=resume.experience,
+            experience=getattr(resume, "experience", []),
 
-            education=resume.education,
+            education=getattr(resume, "education", []),
 
-            certifications=resume.certifications,
+            certifications=getattr(resume, "certifications", []),
 
             preferences=preferences
+
         )

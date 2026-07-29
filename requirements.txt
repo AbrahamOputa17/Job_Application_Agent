@@ -1,0 +1,6 @@
+fastapi
+httpx
+cachetools
+python-dotenv
+PyMuPDF
+python-docx
